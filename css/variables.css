@@ -1,0 +1,51 @@
+/* Design System Tokens for Monarch Menswear */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+    /* Color Palette */
+    --color-bg-primary: #0a0a0b;       /* Obsidian Black */
+    --color-bg-secondary: #121215;     /* Dark Charcoal */
+    --color-bg-tertiary: #1a1a20;      /* Titanium Grey */
+    --color-gold: #d4af37;             /* Brushed Gold */
+    --color-gold-hover: #e6ca65;       /* Warm Yellow Gold */
+    --color-gold-dim: rgba(212, 175, 55, 0.15); /* Semi-transparent Gold */
+    --color-gold-glow: rgba(212, 175, 55, 0.35); /* Glow Accent Gold */
+    
+    --color-text-primary: #f5f5f7;     /* Off-White */
+    --color-text-secondary: #a0a0a5;   /* Platinum Muted Grey */
+    --color-text-muted: #6e6e73;       /* Deep Grey */
+    
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-error: #ff453a;            /* Premium Red */
+    --color-success: #32d74b;          /* Soft Green */
+
+    /* Typography */
+    --font-serif: 'Playfair Display', 'Didot', 'Georgia', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Transitions & Animations */
+    --transition-fast: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-medium: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Layout & Spacing */
+    --container-max-width: 1320px;
+    --header-height: 80px;
+    --header-shrink-height: 64px;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+    --border-radius-full: 9999px;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(10, 10, 11, 0.75);
+    --glass-border: rgba(212, 175, 55, 0.1);
+    --glass-blur: blur(20px);
+    
+    /* Box Shadows */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.4);
+    --shadow-gold-glow: 0 0 15px rgba(212, 175, 55, 0.25);
+}

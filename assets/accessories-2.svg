@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8860b" />
+      <stop offset="50%" stop-color="#e6ca65" />
+      <stop offset="100%" stop-color="#9a7b1c" />
+    </linearGradient>
+    <linearGradient id="bgGrad-accessories-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <!-- Gradient will be injected dynamically via inline styles -->
+    </linearGradient>
+  </defs>
+  
+  <!-- Sleek Dark Card Background with fine border -->
+  <rect width="240" height="360" rx="16" fill="url(#goldGrad)" opacity="0.08"/>
+  <rect x="1" y="1" width="238" height="358" rx="15" fill="#141416"/>
+  
+  <!-- Image Container Area with bespoke gradient -->
+  <g transform="translate(10, 10)">
+    <rect width="220" height="250" rx="10" fill="#18181b 0%" opacity="0.8"/>
+    <!-- Diagonal Subtle Pattern Lines -->
+    <line x1="0" y1="0" x2="220" y2="250" stroke="#ffffff" stroke-width="0.5" opacity="0.03"/>
+    <line x1="0" y1="125" x2="220" y2="125" stroke="#ffffff" stroke-width="0.5" opacity="0.03"/>
+    
+    <!-- Vector Graphic representing the actual product -->
+    <rect x="100" y="100" width="40" height="220" rx="8" fill="none" stroke="#444" stroke-width="14"/><circle cx="120" cy="210" r="48" fill="#18181b" stroke="#d4af37" stroke-width="6"/><circle cx="120" cy="210" r="42" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 2"/><line x1="120" y1="210" x2="120" y2="180" stroke="#d4af37" stroke-width="3.5" stroke-linecap="round"/><line x1="120" y1="210" x2="142" y2="210" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/><line x1="120" y1="210" x2="105" y2="225" stroke="#ff4d4d" stroke-width="1" stroke-linecap="round"/><circle cx="120" cy="225" r="10" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/><circle cx="110" cy="202" r="10" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/><circle cx="130" cy="202" r="10" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+  </g>
+  
+  <!-- Outer metallic border line -->
+  <rect x="0.5" y="0.5" width="239" height="359" rx="15" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.25"/>
+  
+  <!-- Product Information area -->
+  <!-- SKU Tag -->
+  <rect x="15" y="275" width="55" height="15" rx="3" fill="#1e1e24"/>
+  <text x="42.5" y="286" font-family="'Inter', sans-serif" font-size="7" fill="#a0a0a5" font-weight="700" letter-spacing="1" text-anchor="middle">ACCESSORIES-2</text>
+  
+  <!-- Category Tag -->
+  <text x="225" y="286" font-family="'Inter', sans-serif" font-size="8" fill="url(#goldGrad)" font-weight="600" letter-spacing="0.5" text-anchor="end">ACCESSORIES</text>
+  
+  <!-- English Name -->
+  <text x="15" y="310" font-family="'Playfair Display', serif" font-size="11.5" fill="#f5f5f7" font-weight="600" letter-spacing="0.2">Luxury Chronograph Watch</text>
+  <!-- Chinese Name -->
+  <text x="15" y="326" font-family="'Inter', sans-serif" font-size="9" fill="#8e8e93" font-weight="400">奢華暗黑三眼計時男士手錶</text>
+  
+  <!-- Price -->
+  <text x="15" y="344" font-family="'Inter', sans-serif" font-size="11" fill="url(#goldGrad)" font-weight="700" letter-spacing="0.5">NT$ 18,500</text>
+</svg>

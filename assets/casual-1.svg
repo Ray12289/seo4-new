@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8860b" />
+      <stop offset="50%" stop-color="#e6ca65" />
+      <stop offset="100%" stop-color="#9a7b1c" />
+    </linearGradient>
+    <linearGradient id="bgGrad-casual-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <!-- Gradient will be injected dynamically via inline styles -->
+    </linearGradient>
+  </defs>
+  
+  <!-- Sleek Dark Card Background with fine border -->
+  <rect width="240" height="360" rx="16" fill="url(#goldGrad)" opacity="0.08"/>
+  <rect x="1" y="1" width="238" height="358" rx="15" fill="#141416"/>
+  
+  <!-- Image Container Area with bespoke gradient -->
+  <g transform="translate(10, 10)">
+    <rect width="220" height="250" rx="10" fill="#1b263b 0%" opacity="0.8"/>
+    <!-- Diagonal Subtle Pattern Lines -->
+    <line x1="0" y1="0" x2="220" y2="250" stroke="#ffffff" stroke-width="0.5" opacity="0.03"/>
+    <line x1="0" y1="125" x2="220" y2="125" stroke="#ffffff" stroke-width="0.5" opacity="0.03"/>
+    
+    <!-- Vector Graphic representing the actual product -->
+    <path d="M100,120 L150,110 L180,180 L200,340 L150,340 L140,200 L120,200 L110,340 L60,340 L80,180 Z" fill="none" stroke="#8ecae6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M120,125 L120,340" fill="none" stroke="#8ecae6" stroke-width="3" stroke-dasharray="5 3"/><path d="M100,120 L120,145 L140,120" fill="none" stroke="#8ecae6" stroke-width="5" stroke-linejoin="round"/><rect x="85" y="150" width="15" height="15" rx="2" fill="none" stroke="#8ecae6" stroke-width="3"/><rect x="140" y="150" width="15" height="15" rx="2" fill="none" stroke="#8ecae6" stroke-width="3"/>
+  </g>
+  
+  <!-- Outer metallic border line -->
+  <rect x="0.5" y="0.5" width="239" height="359" rx="15" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.25"/>
+  
+  <!-- Product Information area -->
+  <!-- SKU Tag -->
+  <rect x="15" y="275" width="55" height="15" rx="3" fill="#1e1e24"/>
+  <text x="42.5" y="286" font-family="'Inter', sans-serif" font-size="7" fill="#a0a0a5" font-weight="700" letter-spacing="1" text-anchor="middle">CASUAL-1</text>
+  
+  <!-- Category Tag -->
+  <text x="225" y="286" font-family="'Inter', sans-serif" font-size="8" fill="url(#goldGrad)" font-weight="600" letter-spacing="0.5" text-anchor="end">CASUAL</text>
+  
+  <!-- English Name -->
+  <text x="15" y="310" font-family="'Playfair Display', serif" font-size="11.5" fill="#f5f5f7" font-weight="600" letter-spacing="0.2">Classic Denim Jacket</text>
+  <!-- Chinese Name -->
+  <text x="15" y="326" font-family="'Inter', sans-serif" font-size="9" fill="#8e8e93" font-weight="400">經典純棉藍染牛仔外套</text>
+  
+  <!-- Price -->
+  <text x="15" y="344" font-family="'Inter', sans-serif" font-size="11" fill="url(#goldGrad)" font-weight="700" letter-spacing="0.5">NT$ 3,280</text>
+</svg>

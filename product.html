@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品詳情 | MONARCH MENSWEAR</title>
+    <meta name="description" content="瀏覽 Monarch Menswear 奢華男性服飾與精品配件詳情。查看產品手工藝背景、規格参数、洗滌建議、可選尺寸，並支持一鍵加入購物車及瀏覽同類推薦商品。">
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Product Page Specific Layouts */
+        .product-detail-section {
+            margin-top: calc(var(--header-height) + 20px);
+            padding-bottom: 80px;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 992px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Product Gallery Block */
+        .product-gallery {
+            position: relative;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-gold-dim);
+            border-radius: var(--border-radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: max-content;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-gallery-img {
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            object-fit: contain;
+            border-radius: var(--border-radius-md);
+            transition: var(--transition-medium);
+        }
+
+        /* Product Purchase Specs Column */
+        .product-specs-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-sku {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .detail-category {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .detail-chn-name {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--color-text-primary);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .detail-eng-name {
+            font-size: 1.15rem;
+            color: var(--color-text-secondary);
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+
+        .detail-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--color-bg-tertiary);
+            margin-bottom: 24px;
+        }
+
+        .detail-desc {
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+
+        /* Interactive Selectors */
+        .selector-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .size-buttons-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-gold-dim);
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            width: 46px;
+            height: 46px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .size-btn:hover, .size-btn.active {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--color-gold);
+        }
+
+        .purchase-action-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 480px) {
+            .purchase-action-row {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color-gold-dim);
+            border-radius: var(--border-radius-sm);
+            background: var(--color-bg-secondary);
+            width: max-content;
+        }
+
+        .qty-adjust-btn {
+            background: none;
+            border: none;
+            color: var(--color-text-primary);
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-fast);
+        }
+
+        .qty-adjust-btn:hover {
+            color: var(--color-gold);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .qty-display {
+            width: 40px;
+            text-align: center;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn {
+            flex-grow: 1;
+            height: 48px;
+        }
+
+        /* Detailed Information Accordion */
+        .accordion-item {
+            border-bottom: 1px solid var(--color-bg-tertiary);
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .accordion-trigger:hover {
+            color: var(--color-gold);
+        }
+
+        .accordion-trigger i {
+            transition: var(--transition-fast);
+            color: var(--color-gold);
+        }
+
+        .accordion-trigger.active i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--color-text-secondary);
+            font-size: 13.5px;
+            line-height: 1.8;
+        }
+
+        .accordion-content ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .accordion-content li {
+            margin-bottom: 8px;
+        }
+
+        .accordion-content dl {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .accordion-content dt {
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-img" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.4"/>
+                    <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1 class="logo-text">MONARCH<span>MENSWEAR</span></h1>
+            </a>
+
+            <!-- Nav List Desktop -->
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首頁</a></li>
+                <li><a href="about.html" class="nav-link">公司簡介</a></li>
+                <li><a href="category.html?category=casual" class="nav-link">休閒服飾</a></li>
+                <li><a href="category.html?category=formal" class="nav-link">正式服飾</a></li>
+                <li><a href="category.html?category=jewelry" class="nav-link">精緻飾品</a></li>
+                <li><a href="category.html?category=accessories" class="nav-link">風格配件</a></li>
+                <li><a href="category.html?category=others" class="nav-link">其它精品</a></li>
+                <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
+            </ul>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <a href="category.html" class="action-btn" title="商品搜尋">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </a>
+                <button class="action-btn" id="cartToggle" title="查看購物車">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="mobile-toggle" title="展開選單">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Drawer Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>購物清單 (<span class="cart-count">0</span>)</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Dynamically populated from LocalStorage in main.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>小計金額</span>
+                <span id="cartSubtotalVal" class="price-val">NT$ 0</span>
+            </div>
+            <button class="btn btn-primary cart-checkout-btn" id="checkoutBtn">前往尊榮預訂</button>
+        </div>
+    </div>
+
+    <!-- Main Dynamic Detail Layout -->
+    <section class="product-detail-section">
+        <div class="container">
+            <!-- Dynamic Breadcrumbs -->
+            <div class="breadcrumbs" id="detailBreadcrumbs">
+                <a href="index.html">首頁</a><span>/</span><a href="category.html">商品分類</a><span>/</span><span class="current" id="breadcrumbCurrent">載入中...</span>
+            </div>
+
+            <div class="product-detail-grid">
+                <!-- Left: Media Gallery -->
+                <div class="product-gallery animate-fade-in" id="galleryWrapper">
+                    <img src="" alt="" class="product-gallery-img" id="detailImg">
+                </div>
+
+                <!-- Right: Product Info & Actions -->
+                <div class="product-specs-col animate-slide-up">
+                    <span class="detail-sku" id="detailSku">載入中...</span>
+                    <span class="detail-category" id="detailCategory">載入中...</span>
+                    <h2 class="detail-chn-name left-align" id="detailChnName">載入中...</h2>
+                    <h3 class="detail-eng-name" id="detailEngName">載入中...</h3>
+                    <div class="detail-price" id="detailPrice">NT$ 0</div>
+                    <p class="detail-desc" id="detailDesc">載入中...</p>
+
+                    <!-- Dynamic Size Selector (shown for clothing only) -->
+                    <div id="sizeSelectorWrapper">
+                        <div class="selector-title">
+                            <span>選擇尺寸 (尺碼標準)</span>
+                            <a href="#" style="color:var(--color-gold); font-size:10px; letter-spacing:1px;" onclick="event.preventDefault(); showToast('尺寸標準表已下載至快取。Monarch服飾均為標準亞洲合身版型。', 'info');">尺寸測量指南</a>
+                        </div>
+                        <div class="size-buttons-group">
+                            <button class="size-btn">S</button>
+                            <button class="size-btn active">M</button>
+                            <button class="size-btn">L</button>
+                            <button class="size-btn">XL</button>
+                            <button class="size-btn">XXL</button>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Adjuster and Add to Cart Button -->
+                    <div class="selector-title">選擇預購數量</div>
+                    <div class="purchase-action-row">
+                        <div class="quantity-selector">
+                            <button class="qty-adjust-btn" id="qtyMinus">-</button>
+                            <span class="qty-display" id="qtyVal">1</span>
+                            <button class="qty-adjust-btn" id="qtyPlus">+</button>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn" id="addToCartBtn">加入尊榮購物清單</button>
+                    </div>
+
+                    <!-- Detailed Information Accordions -->
+                    <div class="accordion-group" style="border-top: 1px solid var(--color-bg-tertiary);">
+                        <!-- Accordion 1: Highlights -->
+                        <div class="accordion-item">
+                            <button class="accordion-trigger active" onclick="toggleAccordion(this)">
+                                <span>商品工藝亮點</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content" id="detailHighlights" style="max-height: 500px;">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <!-- Accordion 2: Specs -->
+                        <div class="accordion-item">
+                            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                                <span>材質與細部規格</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content" id="detailSpecs">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Category Related Recommendations -->
+    <section class="section-padding" style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-gold-dim);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase;">Related Items</p>
+                <h2 style="margin-top: 10px;">同系列尊奢推薦</h2>
+            </div>
+            
+            <div class="product-grid" id="relatedGrid">
+                <!-- Dynamically populated from script below -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-about-logo">
+                    <svg style="height: 36px; width: 36px;" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+                        <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 3px;">MONARCH</h3>
+                </div>
+                <p class="footer-about-text">Monarch Menswear 致力於為追求極致的現代男士提供尊奢華的服飾配搭。我們堅持每一道工序的嚴謹，融入當代設計語彙，讓優雅成為您的隨身武裝。</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>品味分類</h4>
+                <ul class="footer-links">
+                    <li><a href="category.html?category=casual">休閒服飾系列</a></li>
+                    <li><a href="category.html?category=formal">正式西服系列</a></li>
+                    <li><a href="category.html?category=jewelry">珠寶銀飾系列</a></li>
+                    <li><a href="category.html?category=accessories">手工皮革配件</a></li>
+                    <li><a href="category.html?category=others">沙龍香水精品</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>品味與服務</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">品牌傳奇故事</a></li>
+                    <li><a href="about.html#crafts">極致匠人工藝</a></li>
+                    <li><a href="contact.html">私人高級預約</a></li>
+                    <li><a href="contact.html#stores">旗艦門市據點</a></li>
+                    <li><a href="contact.html">客戶意見回饋</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>訂閱尊榮通訊</h4>
+                <p class="footer-newsletter-text">優先獲得 Monarch 全新限量品發佈通知、私人訂製邀約與士紳穿搭指南。</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="您的電子信箱" class="newsletter-input" required>
+                    <button class="newsletter-btn" onclick="showToast('感謝訂閱！我們已將 Monarch 第一期品味季刊發送至您的信箱。', 'success')"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 MONARCH MENSWEAR. All rights reserved. 網際網路行銷學術專案成果展現。</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Source Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Dynamic Product Controller Script -->
+    <script>
+        let selectedSize = 'M';
+        let currentQty = 1;
+        let productObj = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Parse URL Parameter ID
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+
+            if (!productId || typeof products === 'undefined') {
+                window.location.href = 'category.html';
+                return;
+            }
+
+            productObj = products.find(p => p.id === productId);
+            if (!productObj) {
+                window.location.href = 'category.html';
+                return;
+            }
+
+            // 2. Render Details
+            renderProductDetails();
+            
+            // 3. Render Related Products
+            renderRelatedProducts();
+            
+            // 4. Setup Interactives
+            setupSelectors();
+        });
+
+        function renderProductDetails() {
+            // Document Title
+            document.title = `${productObj.chn_name} | MONARCH MENSWEAR`;
+
+            // Breadcrumbs
+            const breadcrumbCurrent = document.querySelector('#breadcrumbCurrent');
+            const breadcrumbs = document.querySelector('#detailBreadcrumbs');
+            if (breadcrumbCurrent && breadcrumbs) {
+                breadcrumbCurrent.textContent = productObj.chn_name;
+                breadcrumbs.innerHTML = `
+                    <a href="index.html">首頁</a><span>/</span>
+                    <a href="category.html?category=${productObj.category}">${productObj.category_chn}</a><span>/</span>
+                    <span class="current">${productObj.chn_name}</span>
+                `;
+            }
+
+            // Image Gallery
+            const detailImg = document.querySelector('#detailImg');
+            if (detailImg) {
+                detailImg.src = productObj.image;
+                detailImg.alt = productObj.name;
+            }
+
+            // Information details
+            const detailSku = document.querySelector('#detailSku');
+            const detailCategory = document.querySelector('#detailCategory');
+            const detailChnName = document.querySelector('#detailChnName');
+            const detailEngName = document.querySelector('#detailEngName');
+            const detailPrice = document.querySelector('#detailPrice');
+            const detailDesc = document.querySelector('#detailDesc');
+
+            if (detailSku) detailSku.textContent = `SKU: ${productObj.id.toUpperCase()}`;
+            if (detailCategory) detailCategory.textContent = productObj.category_chn;
+            if (detailChnName) detailChnName.textContent = productObj.chn_name;
+            if (detailEngName) detailEngName.textContent = productObj.name;
+            if (detailPrice) detailPrice.textContent = `NT$ ${productObj.price.toLocaleString()}`;
+            if (detailDesc) detailDesc.textContent = productObj.description;
+
+            // Hide size selector for non-clothing items (Jewelry, Others etc.)
+            const sizeSelectorWrapper = document.querySelector('#sizeSelectorWrapper');
+            if (sizeSelectorWrapper) {
+                if (productObj.category === 'jewelry' || productObj.id === 'others-1') {
+                    sizeSelectorWrapper.style.display = 'none';
+                    selectedSize = 'FREE'; // jewelry or perfume has FREE size
+                }
+            }
+
+            // Render Highlights Accordion Content
+            const highlightsContent = document.querySelector('#detailHighlights');
+            if (highlightsContent) {
+                let html = '<ul>';
+                productObj.highlights.forEach(h => {
+                    html += `<li>${h}</li>`;
+                });
+                html += '</ul>';
+                highlightsContent.innerHTML = html;
+            }
+
+            // Render Specs Accordion Content
+            const specsContent = document.querySelector('#detailSpecs');
+            if (specsContent) {
+                let html = '<dl>';
+                for (const [key, value] of Object.entries(productObj.specs)) {
+                    html += `<dt>${key}</dt><dd>${value}</dd>`;
+                }
+                html += '</dl>';
+                specsContent.innerHTML = html;
+            }
+        }
+
+        function setupSelectors() {
+            // A. Size Buttons
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            sizeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sizeBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedSize = btn.textContent;
+                });
+            });
+
+            // B. Quantity adjustments
+            const qtyMinus = document.querySelector('#qtyMinus');
+            const qtyPlus = document.querySelector('#qtyPlus');
+            const qtyDisplay = document.querySelector('#qtyVal');
+
+            if (qtyMinus && qtyPlus && qtyDisplay) {
+                qtyMinus.addEventListener('click', () => {
+                    if (currentQty > 1) {
+                        currentQty--;
+                        qtyDisplay.textContent = currentQty;
+                    }
+                });
+                qtyPlus.addEventListener('click', () => {
+                    currentQty++;
+                    qtyDisplay.textContent = currentQty;
+                });
+            }
+
+            // C. Add to Cart button
+            const addToCartBtn = document.querySelector('#addToCartBtn');
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', () => {
+                    if (productObj) {
+                        window.addToCart(productObj.id, currentQty, selectedSize);
+                    }
+                });
+            }
+        }
+
+        function renderRelatedProducts() {
+            const relatedGrid = document.querySelector('#relatedGrid');
+            if (!relatedGrid) return;
+
+            // Fetch other items from same category
+            let related = products.filter(p => p.category === productObj.category && p.id !== productObj.id);
+            
+            // If fewer than 3, add other category items as padding
+            if (related.length < 3) {
+                const padding = products.filter(p => p.category !== productObj.category);
+                related = related.concat(padding.slice(0, 3 - related.length));
+            }
+
+            // Limit to exactly 3 items
+            related = related.slice(0, 3);
+
+            let gridHTML = '';
+            related.forEach(p => {
+                gridHTML += `
+                    <div class="product-card">
+                        <div class="product-card-img-container">
+                            <img src="${p.image}" alt="${p.name}" class="product-card-img" loading="lazy">
+                            <div class="product-card-overlay">
+                                <a href="product.html?id=${p.id}" class="quick-btn" title="查看商品詳情">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <button class="quick-btn" title="加入購物車" onclick="addToCart('${p.id}', 1, 'M')">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-card-info">
+                            <span class="product-card-sku">${p.id}</span>
+                            <span class="product-card-category">${p.category_chn}</span>
+                            <h4 class="product-card-title"><a href="product.html?id=${p.id}">${p.chn_name}</a></h4>
+                            <span class="product-card-price">NT$ ${p.price.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            relatedGrid.innerHTML = gridHTML;
+        }
+
+        // Accordion Toggle Utility
+        window.toggleAccordion = function(trigger) {
+            const content = trigger.nextElementSibling;
+            trigger.classList.toggle('active');
+            
+            if (trigger.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = "0";
+            }
+        };
+    </script>
+</body>
+</html>

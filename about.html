@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品牌傳奇故事 | MONARCH MENSWEAR</title>
+    <meta name="description" content="品味 Monarch Menswear 的百年意式匠人傳奇。探索我們如何從一塊未經雕琢的澳洲羊毛與義大利植鞣牛皮開始，融入對現代建築美學的深厚理解，為全球精英士紳打造極致講究的靈魂武裝。">
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* About Page Specific Styles */
+        .page-header {
+            position: relative;
+            padding: 120px 0 60px 0;
+            background: linear-gradient(rgba(10, 10, 11, 0.6), rgba(10, 10, 11, 0.9)), 
+                        linear-gradient(135deg, #4a3b32 0%, #0a0a0b 100%);
+            text-align: center;
+            border-bottom: 1px solid var(--color-gold-dim);
+            margin-top: var(--header-height);
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .about-intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .about-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .about-intro-graphic {
+            position: relative;
+            height: 480px;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-gold);
+            background: linear-gradient(135deg, #121215 0%, #1a1a20 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-intro-graphic::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.2) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+        }
+
+        .about-intro-logo {
+            width: 180px;
+            height: 180px;
+            z-index: 1;
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+        }
+
+        .about-text-col h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: var(--color-text-primary);
+        }
+
+        .about-text-col p {
+            font-size: 14.5px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Pillars of Craftsmanship */
+        .craft-step-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-gold-dim);
+            border-radius: var(--border-radius-md);
+            padding: 40px;
+            transition: var(--transition-medium);
+            position: relative;
+            height: 100%;
+        }
+
+        .craft-step-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .craft-step-num {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: var(--color-gold);
+            opacity: 0.15;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .craft-step-card i {
+            font-size: 28px;
+            color: var(--color-gold);
+            margin-bottom: 24px;
+        }
+
+        .craft-step-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+        }
+
+        .craft-step-card p {
+            font-size: 13.5px;
+            line-height: 1.8;
+        }
+
+        .crafts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 1200px) {
+            .crafts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .crafts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-img" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.4"/>
+                    <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1 class="logo-text">MONARCH<span>MENSWEAR</span></h1>
+            </a>
+
+            <!-- Nav List Desktop -->
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首頁</a></li>
+                <li><a href="about.html" class="nav-link active">公司簡介</a></li>
+                <li><a href="category.html?category=casual" class="nav-link">休閒服飾</a></li>
+                <li><a href="category.html?category=formal" class="nav-link">正式服飾</a></li>
+                <li><a href="category.html?category=jewelry" class="nav-link">精緻飾品</a></li>
+                <li><a href="category.html?category=accessories" class="nav-link">風格配件</a></li>
+                <li><a href="category.html?category=others" class="nav-link">其它精品</a></li>
+                <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
+            </ul>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <a href="category.html" class="action-btn" title="商品搜尋">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </a>
+                <button class="action-btn" id="cartToggle" title="查看購物車">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="mobile-toggle" title="展開選單">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Drawer Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>購物清單 (<span class="cart-count">0</span>)</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Dynamically populated from LocalStorage in main.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>小計金額</span>
+                <span id="cartSubtotalVal" class="price-val">NT$ 0</span>
+            </div>
+            <button class="btn btn-primary cart-checkout-btn" id="checkoutBtn">前往尊榮預訂</button>
+        </div>
+    </div>
+
+    <!-- Header Banner -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">首頁</a><span>/</span><span class="current">關於我們</span>
+            </div>
+            <h2 class="page-title text-gold-gradient">品牌傳奇故事</h2>
+            <p style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto; font-size: 14.5px;">Monarch Menswear 承襲百年裁縫精髓，以建築幾何美學重塑現代仕紳衣裝。</p>
+        </div>
+    </section>
+
+    <!-- Brand Origins Narrative Section -->
+    <section class="section-padding">
+        <div class="container about-intro-grid">
+            <!-- Graphic Block -->
+            <div class="about-intro-graphic animate-slide-up">
+                <!-- Large Custom Logo inside graphic container -->
+                <svg class="about-intro-logo" viewBox="0 0 500 500">
+                    <circle cx="250" cy="250" r="195" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.3" stroke-dasharray="8 4"/>
+                    <circle cx="250" cy="250" r="185" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/>
+                    <path d="M160,330 L160,170 L235,280 L265,280 L340,170 L340,330" fill="none" stroke="#d4af37" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M225,140 L250,120 L275,140 L260,147 L250,140 L240,147 Z" fill="#d4af37"/>
+                </svg>
+            </div>
+            
+            <!-- Story Text Block -->
+            <div class="about-text-col animate-slide-up" style="animation-delay: 0.15s;">
+                <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase; margin-bottom: 12px;">The Origin of Vanguard</p>
+                <h3>始於對完美面料的偏執</h3>
+                <p>Monarch Menswear 的誕生，源於創始人在歐洲旅行時，對傳統裁縫工匠在指縫間揉搓一塊重磅羊毛呢時那種「近乎宗教般虔誠」的極致感動。我們堅信，一件卓越的衣服，從來不是在工廠流水線上堆疊出來的，而是從對一縷天然纖維的挑選與偏執開始。</p>
+                <p>我們與義大利托斯卡尼的傳統植鞣皮革工坊、日本岡山的傳統藍染丹寧合作工坊、以及英國薩維爾街的資深打版大師深度結盟。我們拋棄了快時尚的浮躁，重新回到天然原料本身，力求將大自然的饋贈與人類最溫暖的手工藝，完美凝聚在每一件服飾的每一處針腳中。</p>
+                <p>「Monarch」（君主）不代表高高在上的特權，而是代表一位紳士對自我靈魂的絕對掌控、對極致品味的不妥協、以及在繁雜都市中保持內斂優雅的強大氣場。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Vision and Mission Section -->
+    <section class="section-padding" style="background: var(--color-bg-secondary); border-top: 1px solid var(--color-gold-dim); border-bottom: 1px solid var(--color-gold-dim);">
+        <div class="container" style="max-width: 900px; text-align: center;">
+            <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase; margin-bottom: 16px;">Mission & Values</p>
+            <h2 style="margin-bottom: 30px;">我們的品牌使命</h2>
+            <p style="font-size: 16px; line-height: 2; color: var(--color-text-primary); font-style: italic; font-family: var(--font-serif); margin-bottom: 40px;">
+                「為現代都市中的先鋒仕紳，提供能夠在商務會盟、私人旅程與尊榮晚宴間自由切換的無懈可擊武裝。讓衣裝成為您最忠實的、無聲的品味宣言。」
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; text-align: left;">
+                <div style="border-left: 2px solid var(--color-gold); padding-left: 20px;">
+                    <h4 style="font-family: var(--font-sans); font-size: 13px; font-weight:700; color:var(--color-gold); text-transform:uppercase; margin-bottom: 10px;">100% Traceable</h4>
+                    <p style="font-size: 12.5px; line-height: 1.7;">原料來源完全透明且可追溯，僅選用人道且環保的可持續頂級天然纖維。</p>
+                </div>
+                <div style="border-left: 2px solid var(--color-gold); padding-left: 20px;">
+                    <h4 style="font-family: var(--font-sans); font-size: 13px; font-weight:700; color:var(--color-gold); text-transform:uppercase; margin-bottom: 10px;">Slow Craftsmanship</h4>
+                    <p style="font-size: 12.5px; line-height: 1.7;">反對快速消耗，每一季產品皆採取限量限額製作，確保工藝品質無瑕疵。</p>
+                </div>
+                <div style="border-left: 2px solid var(--color-gold); padding-left: 20px;">
+                    <h4 style="font-family: var(--font-sans); font-size: 13px; font-weight:700; color:var(--color-gold); text-transform:uppercase; margin-bottom: 10px;">Aesthetic Fusion</h4>
+                    <p style="font-size: 12.5px; line-height: 1.7;">將古典紳士正裝硬朗的挺拔線條，與現代極簡建築幾何美學進行靈魂交融。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Steps of Craftsmanship (crafts) -->
+    <section class="section-padding" id="crafts">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase;">Pillars of Artistry</p>
+                <h2 style="margin-top: 10px;">極致四大匠心工藝</h2>
+            </div>
+
+            <div class="crafts-grid">
+                <!-- Step 1: Raw Material -->
+                <div class="craft-step-card">
+                    <span class="craft-step-num">01</span>
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>自然原料甄選</h3>
+                    <p>我們只與全球頂級牧場與百年織造工坊簽約。所用的埃及棉必須手工摘採以保持纖維完整，羊毛纖維細度嚴格控制在 16.5微米以下，確保從源頭就擁有一流的質地。</p>
+                </div>
+
+                <!-- Step 2: 3D Pattern -->
+                <div class="craft-step-card" style="animation-delay: 0.1s;">
+                    <span class="craft-step-num">02</span>
+                    <i class="fa-solid fa-crop-simple"></i>
+                    <h3>3D立體打版</h3>
+                    <p>傳承薩維爾街大師級剪裁結構。結合亞洲男性的肩寬與腰腹輪廓，經過數十次假縫試穿微調，精準計算每一片布料的受力懸垂度，上身極致挺拔挺括。</p>
+                </div>
+
+                <!-- Step 3: Stitching -->
+                <div class="craft-step-card" style="animation-delay: 0.2s;">
+                    <span class="craft-step-num">03</span>
+                    <i class="fa-solid fa-scissors"></i>
+                    <h3>精工手工縫製</h3>
+                    <p>在領底、袖籠、口袋等核心受力與美觀交接處，堅持由資深裁縫手針手工縫製。每一公分嚴格規訂保持至少 6 針的縫紉密度，針腳均勻，富有微彈延展性。</p>
+                </div>
+
+                <!-- Step 4: Signature Box -->
+                <div class="craft-step-card" style="animation-delay: 0.3s;">
+                    <span class="craft-step-num">04</span>
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>黑色香氛包裝</h3>
+                    <p>成品須通過 3道嚴苛質檢。隨後疊放入防塵宣紙與 Monarch 啞光黑燙金硬紙盒，噴灑專屬沉香木沙龍香水，由專人派送，在開箱的瞬間即可感受極致儀式感。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<div style="max-width: 800px; margin: 0 auto; background-color: #f8fcff; border: 1px solid #ddecfa; padding: 30px; border-radius: 12px; font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', sans-serif; color: #334155; line-height: 1.8; box-shadow: 0 8px 20px rgba(0, 102, 204, 0.05);">
+
+  <!-- 引言區塊 -->
+  <p style="font-size: 1.1em; color: #0f172a; font-weight: bold; border-bottom: 2px solid #bae6fd; padding-bottom: 15px; margin-top: 0; margin-bottom: 20px; text-align: justify;">
+    在講究健康與生活品質的時代，選擇一瓶真正好喝又安心的飲用水變得越來越重要。我們提供多種規格與用途的飲水方案，不論是企業活動、家庭日常補水，還是婚禮與品牌行銷需求，都能找到最適合的選擇。
+  </p>
+
+  <!-- 內文區塊 -->
+  <p style="margin-bottom: 16px; text-align: justify;">
+    如果您正在尋找具有品牌形象與專屬設計感的<span style="color: #0284c7; font-weight: bold;">【客製化】【礦泉水】</span>，我們提供瓶身標籤與包裝客製服務，特別適合展覽活動、公司贈禮與商業推廣使用，讓飲用水也能成為品牌曝光的一部分。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    針對日常攜帶需求，我們推出方便好拿的<span style="color: #0284c7; font-weight: bold;">【礦泉】【水】【330ml】</span>與<span style="color: #0284c7; font-weight: bold;">【300ml礦泉水】</span>規格，外出、開會或運動時都相當便利。同時也有適合兒童與小容量需求的<span style="color: #0284c7; font-weight: bold;">【250ml礦泉水】</span>與<span style="color: #0284c7; font-weight: bold;">【迷你礦泉水】</span>，瓶身輕巧不佔空間，深受活動單位與飯店業者喜愛。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    重視水質的消費者，通常會偏好富含天然礦物質的<span style="color: #0284c7; font-weight: bold;">【天然】【鹼】【性】【礦泉】【水】</span>。我們精選優質水源，並提供口感溫潤的<span style="color: #0284c7; font-weight: bold;">【麥飯石礦泉水】</span>，讓每一口飲水都更加清爽順口，適合長時間飲用。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    若您需要大量採購，公司行號與通路商最關心的就是<span style="color: #0284c7; font-weight: bold;">【礦泉水批發價格】</span>與供貨穩定性。我們提供優惠的<span style="color: #0284c7; font-weight: bold;">【小瓶礦泉水批發】</span>方案，以及整箱配送服務，無論是辦公室、商店還是活動現場，都能輕鬆補貨。想大量囤貨的客戶，也常選購高CP值的<span style="color: #0284c7; font-weight: bold;">【礦泉水一箱】</span>組合。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    家庭與辦公室近年也很流行大容量補水方案，例如方便多人使用的<span style="color: #0284c7; font-weight: bold;">【礦泉水6000ml】</span>與日常最受歡迎的<span style="color: #0284c7; font-weight: bold;">【礦泉水600ml】</span>規格，不僅經濟實惠，也能減少頻繁購買的麻煩。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    此外，我們也提供快速便利的<span style="color: #0284c7; font-weight: bold;">【礦泉水外送】</span>與<span style="color: #0284c7; font-weight: bold;">【礦泉水送到家】</span>服務，不論是臨時活動、公司會議還是居家補貨，都能快速配送到指定地點，省去搬運的困擾。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    喜歡高級飲水體驗的消費者，也可以選擇質感出眾的<span style="color: #0284c7; font-weight: bold;">【玻璃瓶礦泉水】</span>，無論搭配餐廳、宴會或高端場合，都能展現品味。若您偏愛氣泡口感，我們也引進來自歐洲的<span style="color: #0284c7; font-weight: bold;">【義大利天然氣泡礦泉水】</span>，氣泡細緻、口感清爽，非常適合搭餐享用。
+  </p>
+
+  <p style="margin-bottom: 16px; text-align: justify;">
+    談到精品級飲用水，許多人都好奇什麼是<span style="color: #0284c7; font-weight: bold;">【最貴的礦泉水】</span>。事實上，國際市場上確實存在不少被譽為<span style="color: #0284c7; font-weight: bold;">【最貴礦泉水】</span>的高端品牌，它們除了擁有特殊水源地與稀有礦物成分外，也結合精品包裝與收藏價值，成為許多高端消費者追求的生活品味象徵。
+  </p>
+
+  <!-- 結語區塊 -->
+  <p style="margin-top: 24px; margin-bottom: 0; padding: 18px 20px; background-color: #e0f2fe; border-radius: 8px; font-weight: bold; text-align: center; color: #0369a1; letter-spacing: 0.5px;">
+    不論您需要的是<span style="color: #0284c7;">【小瓶礦泉水】</span>、活動專用<span style="color: #0284c7;">【礦泉水小瓶】</span>，還是高端精品水與大量批發配送服務，我們都能提供完整且專業的飲水解決方案，讓您在不同場合中都能享受到安心、便利又高品質的飲水體驗。
+  </p>
+
+</div>
+    <!-- Footer Section -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-about-logo">
+                    <svg style="height: 36px; width: 36px;" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+                        <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 3px;">MONARCH</h3>
+                </div>
+                <p class="footer-about-text">Monarch Menswear 致力於為追求極致的現代男士提供尊奢華的服飾配搭。我們堅持每一道工序的嚴謹，融入當代設計語彙，讓優雅成為您的隨身武裝。</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>品味分類</h4>
+                <ul class="footer-links">
+                    <li><a href="category.html?category=casual">休閒服飾系列</a></li>
+                    <li><a href="category.html?category=formal">正式西服系列</a></li>
+                    <li><a href="category.html?category=jewelry">珠寶銀飾系列</a></li>
+                    <li><a href="category.html?category=accessories">手工皮革配件</a></li>
+                    <li><a href="category.html?category=others">沙龍香水精品</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>品味與服務</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">品牌傳奇故事</a></li>
+                    <li><a href="about.html#crafts">極致匠人工藝</a></li>
+                    <li><a href="contact.html">私人高級預約</a></li>
+                    <li><a href="contact.html#stores">旗艦門市據點</a></li>
+                    <li><a href="contact.html">客戶意見回饋</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>訂閱尊榮通訊</h4>
+                <p class="footer-newsletter-text">優先獲得 Monarch 全新限量品發佈通知、私人訂製邀約與士紳穿搭指南。</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="您的電子信箱" class="newsletter-input" required>
+                    <button class="newsletter-btn" onclick="showToast('感謝訂閱！我們已將 Monarch 第一期品味季刊發送至您的信箱。', 'success')"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 MONARCH MENSWEAR. All rights reserved. 網際網路行銷學術專案成果展現。</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Source Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

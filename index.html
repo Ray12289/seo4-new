@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羅詠仁的潮流服飾店</title>
+    <meta name="description" content="專為高端士紳打造奢華男性服飾與風格配件，傳承百年意式裁縫工藝，嚴選澳洲超細羊毛、義大利植鞣革及天然黑曜石，提供休閒、正式西服、精緻飾品及皮具配件線上預覽與購物服務。">
+    <meta name="keywords" content="羅詠仁、潮流、服飾、高級、配件">
+
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Homepage Specific Styles */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 11, 0.4), rgba(10, 10, 11, 0.8)), 
+                        linear-gradient(135deg, #1b263b 0%, #0a0a0b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.15) 1.5px, transparent 1.5px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 24px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--color-gold);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideUp 1.2s ease-out;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: slideUp 1.4s ease-out;
+        }
+
+        @media (max-width: 480px) {
+            .hero-btns {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        /* Collections Section */
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 992px) {
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .collection-card {
+            position: relative;
+            height: 380px;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            border: 1px solid var(--color-gold-dim);
+            transition: var(--transition-medium);
+        }
+
+        .collection-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .collection-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-slow);
+            z-index: 0;
+        }
+        
+        .collection-card:hover .collection-bg {
+            transform: scale(1.05);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 11, 0.95) 10%, rgba(10, 10, 11, 0.3) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+            z-index: 1;
+        }
+
+        .collection-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+        }
+
+        .collection-desc {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .collection-link {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .collection-link:hover {
+            color: var(--color-gold-hover);
+        }
+
+        /* Value Props */
+        .props-section {
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-gold-dim);
+            border-bottom: 1px solid var(--color-gold-dim);
+        }
+
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .props-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .prop-card i {
+            font-size: 32px;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+        }
+
+        .prop-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-text-primary);
+            margin-bottom: 12px;
+        }
+
+        .prop-card p {
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        /* Lookbook Showcase */
+        .lookbook-banner {
+            position: relative;
+            padding: 120px 0;
+            background: linear-gradient(rgba(10, 10, 11, 0.7), rgba(10, 10, 11, 0.7)),
+                        linear-gradient(45deg, #2d1b14 0%, #1c1c1c 100%);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-gold-dim);
+            margin: 40px auto;
+            max-width: calc(var(--container-max-width) - 48px);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .lookbook-content {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 0 24px;
+        }
+
+        .lookbook-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .lookbook-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+    </style>
+    <meta name="google-site-verification" content="UtRzFM6fIrde_ZM0Ll9RfJ62q9znZRjw4s6gfupJ32Y" />
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <!-- Inline SVG Brand Logo -->
+                <svg class="logo-img" viewBox="0 0 100 100">
+                    <rect width="100" height="100" fill="none"/>
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.4"/>
+                    <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M45,26 L50,22 L55,26 L52,28 L50,26 L48,28 Z" fill="#d4af37"/>
+                </svg>
+                <h1 class="logo-text">MONARCH<span>MENSWEAR</span></h1>
+            </a>
+
+            <!-- Nav List Desktop -->
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">首頁</a></li>
+                <li><a href="about.html" class="nav-link">公司簡介</a></li>
+                <li><a href="category.html?category=casual" class="nav-link">休閒服飾</a></li>
+                <li><a href="category.html?category=formal" class="nav-link">正式服飾</a></li>
+                <li><a href="category.html?category=jewelry" class="nav-link">精緻飾品</a></li>
+                <li><a href="category.html?category=accessories" class="nav-link">風格配件</a></li>
+                <li><a href="category.html?category=others" class="nav-link">其它精品</a></li>
+                <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
+            </ul>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <a href="category.html" class="action-btn" title="商品搜尋">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </a>
+                <button class="action-btn" id="cartToggle" title="查看購物車">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="mobile-toggle" title="展開選單">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Drawer Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>購物清單 (<span class="cart-count">0</span>)</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Dynamically populated from LocalStorage in main.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>小計金額</span>
+                <span id="cartSubtotalVal" class="price-val">NT$ 0</span>
+            </div>
+            <button class="btn btn-primary cart-checkout-btn" id="checkoutBtn">前往尊榮預訂</button>
+        </div>
+    </div>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content animate-slide-up">
+            <p class="hero-subtitle">Vanguard Luxury Menswear</p>
+            <h2 class="hero-title">重新定義<br><span class="text-gold-gradient">現代紳士美學</span></h2>
+            <p class="hero-desc">融合卓越的意式傳統工藝與現代極簡建築美學，我們精選世界上最頂級的天然面料，為追求卓越的士紳打造無懈可擊的靈魂武裝。</p>
+            <div class="hero-btns">
+                <a href="category.html?category=all" class="btn btn-primary">探索全系列商品</a>
+                <a href="about.html" class="btn btn-outline">品味品牌傳奇</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Props Section -->
+    <section class="props-section section-padding">
+        <div class="container props-grid">
+            <div class="prop-card animate-slide-up">
+                <i class="fa-solid fa-gem"></i>
+                <h3>頂級嚴選面料</h3>
+                <p>嚴選澳洲 120支超細羊毛、法國諾曼第天然長纖亞麻與頂級托斯卡尼植鞣皮，確保每一寸接觸肌膚的布料皆是無上享受。</p>
+            </div>
+            <div class="prop-card animate-slide-up" style="animation-delay: 0.15s;">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <h3>極致修身剪裁</h3>
+                <p>結合亞洲士紳身形特徵進行 3D 立體胸腰結構微調，兼顧硬朗挺拔的視覺美感與舒展自如的穿著便利性。</p>
+            </div>
+            <div class="prop-card animate-slide-up" style="animation-delay: 0.3s;">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>奢華尊榮配送</h3>
+                <p>全台提供精緻黑盒包裝，免運配送。尊享鑑賞期與免費更換尺寸服務，致力為您提供零瑕疵的頂奢購物體驗。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Category Collections -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase;">Curated Collections</p>
+                <h2 style="margin-top: 10px;">探索專屬分類</h2>
+            </div>
+
+            <div class="collections-grid">
+                <!-- Casual Collection Card -->
+                <div class="collection-card">
+                    <!-- Bespoke CSS Gradient representing Casual -->
+                    <div class="collection-bg" style="background: linear-gradient(135deg, #1b263b 0%, #0d1b2a 100%);"></div>
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">休閒服飾</h3>
+                        <p class="collection-desc">舒適切性的高品質日常穿搭，包含美麗諾針織衫與長纖亞麻休閒襯衫。</p>
+                        <a href="category.html?category=casual" class="collection-link">品味休閒服飾 <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Formal Collection Card -->
+                <div class="collection-card">
+                    <div class="collection-bg" style="background: linear-gradient(135deg, #2b2d42 0%, #1a1b29 100%);"></div>
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">正式服飾</h3>
+                        <p class="collection-desc">經典 120支免燙魚骨紋正裝襯衫與 Savile Row 羊毛西裝套裝，立顯紳士風度。</p>
+                        <a href="category.html?category=formal" class="collection-link">品味正式服飾 <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Accessories Collection Card -->
+                <div class="collection-card">
+                    <div class="collection-bg" style="background: linear-gradient(135deg, #18181b 0%, #27272a 100%);"></div>
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">精選配件</h3>
+                        <p class="collection-desc">義大利植鞣牛皮帶、瑞士計時腕錶、純銀戒指與偏光太陽眼鏡。</p>
+                        <a href="category.html?category=accessories" class="collection-link">品味配件飾品 <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook Editorial Banner -->
+    <section class="container">
+        <div class="lookbook-banner animate-slide-up">
+            <div class="lookbook-content">
+                <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase; margin-bottom: 16px;">Crafted Philosophy</p>
+                <h2 class="lookbook-title text-gold-gradient">極致匠心，藏於細節</h2>
+                <p class="lookbook-desc">我們堅信，一件好的服飾不只是一件蔽體衣裝，更是一位紳士無聲的自我表達。從一顆深海珍貝鈕扣的打磨，到一處馬鞍縫針腳的走向，Monarch 為您凝結時間，雕琢極致。</p>
+                <a href="about.html" class="btn btn-primary">品味我們的工藝</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Flagship Showcase Grid -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <p style="font-size: 11px; letter-spacing: 3px; color: var(--color-gold); font-weight:700; text-transform:uppercase;">Flagship Pieces</p>
+                <h2 style="margin-top: 10px;">品牌經典代表作</h2>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Product 1: Suit Set -->
+                <div class="product-card">
+                    <div class="product-card-img-container">
+                        <img src="assets/formal-1.jpg" alt="Tailored Suit Set" class="product-card-img" loading="lazy">
+                        <div class="product-card-overlay">
+                            <a href="product.html?id=formal-1" class="quick-btn" title="查看商品詳情">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <button class="quick-btn" title="加入購物車" onclick="addToCart('formal-1', 1, 'M')">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card-info">
+                        <span class="product-card-sku">FORMAL-1</span>
+                        <span class="product-card-category">正式服飾</span>
+                        <h4 class="product-card-title"><a href="product.html?id=formal-1">炭灰色修身羊毛西裝套裝</a></h4>
+                        <span class="product-card-price">NT$ 12,800</span>
+                    </div>
+                </div>
+
+                <!-- Product 2: Watch -->
+                <div class="product-card">
+                    <div class="product-card-img-container">
+                        <img src="assets/accessories-2.jpg" alt="Luxury Chronograph Watch" class="product-card-img" loading="lazy">
+                        <div class="product-card-overlay">
+                            <a href="product.html?id=accessories-2" class="quick-btn" title="查看商品詳情">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <button class="quick-btn" title="加入購物車" onclick="addToCart('accessories-2', 1, 'M')">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card-info">
+                        <span class="product-card-sku">ACCESSORIES-2</span>
+                        <span class="product-card-category">風格配件</span>
+                        <h4 class="product-card-title"><a href="product.html?id=accessories-2">奢華暗黑三眼計時男士手錶</a></h4>
+                        <span class="product-card-price">NT$ 18,500</span>
+                    </div>
+                </div>
+
+                <!-- Product 3: Ring -->
+                <div class="product-card">
+                    <div class="product-card-img-container">
+                        <img src="assets/jewelry-1.jpg" alt="Sterling Silver Ring" class="product-card-img" loading="lazy">
+                        <div class="product-card-overlay">
+                            <a href="product.html?id=jewelry-1" class="quick-btn" title="查看商品詳情">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <button class="quick-btn" title="加入購物車" onclick="addToCart('jewelry-1', 1, 'M')">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card-info">
+                        <span class="product-card-sku">JEWELRY-1</span>
+                        <span class="product-card-category">精緻飾品</span>
+                        <h4 class="product-card-title"><a href="product.html?id=jewelry-1">925純銀立體幾何切面戒指</a></h4>
+                        <span class="product-card-price">NT$ 2,200</span>
+                    </div>
+                </div>
+
+                <!-- Product 4: Cologne -->
+                <div class="product-card">
+                    <div class="product-card-img-container">
+                        <img src="assets/others-1.jpg" alt="Oud Wood Cologne" class="product-card-img" loading="lazy">
+                        <div class="product-card-overlay">
+                            <a href="product.html?id=others-1" class="quick-btn" title="查看商品詳情">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <button class="quick-btn" title="加入購物車" onclick="addToCart('others-1', 1, 'M')">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card-info">
+                        <span class="product-card-sku">OTHERS-1</span>
+                        <span class="product-card-category">其它精品</span>
+                        <h4 class="product-card-title"><a href="product.html?id=others-1">沉香木與香根草沙龍淡香水</a></h4>
+                        <span class="product-card-price">NT$ 4,800</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="category.html?category=all" class="btn btn-outline">瀏覽所有 16 款珍藏</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-about-logo">
+                    <svg style="height: 36px; width: 36px;" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+                        <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 3px;">MONARCH</h3>
+                </div>
+                <p class="footer-about-text">Monarch Menswear 致力於為追求極致的現代男士提供尊尊奢華的服飾配搭。我們堅持每一道工序的嚴謹，融入當代設計語彙，讓優雅成為您的隨身武裝。</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>品味分類</h4>
+                <ul class="footer-links">
+                    <li><a href="category.html?category=casual">休閒服飾系列</a></li>
+                    <li><a href="category.html?category=formal">正式西服系列</a></li>
+                    <li><a href="category.html?category=jewelry">珠寶銀飾系列</a></li>
+                    <li><a href="category.html?category=accessories">手工皮革配件</a></li>
+                    <li><a href="category.html?category=others">沙龍香水精品</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>品味與服務</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">品牌傳奇故事</a></li>
+                    <li><a href="about.html#crafts">極致匠人工藝</a></li>
+                    <li><a href="contact.html">私人高級預約</a></li>
+                    <li><a href="contact.html#stores">旗艦門市據點</a></li>
+                    <li><a href="contact.html">客戶意見回饋</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>訂閱尊榮通訊</h4>
+                <p class="footer-newsletter-text">優先獲得 Monarch 全新限量品發佈通知、私人訂製邀約與士紳穿搭指南。</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="您的電子信箱" class="newsletter-input" required>
+                    <button class="newsletter-btn" onclick="showToast('感謝訂閱！我們已將 Monarch 第一期品味季刊發送至您的信箱。', 'success')"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 MONARCH MENSWEAR. All rights reserved. 網際網路行銷學術專案成果展現。</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Source Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

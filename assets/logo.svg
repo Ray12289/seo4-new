@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8860b" />
+      <stop offset="50%" stop-color="#e6ca65" />
+      <stop offset="100%" stop-color="#9a7b1c" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141416" />
+      <stop offset="100%" stop-color="#070708" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)"/>
+  
+  <!-- Outer Decorative Ring -->
+  <circle cx="250" cy="250" r="195" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.3" stroke-dasharray="8 4"/>
+  <circle cx="250" cy="250" r="185" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.5"/>
+  <circle cx="250" cy="250" r="175" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.2"/>
+  
+  <!-- Monogram M -->
+  <path d="M160,330 L160,170 L235,280 L265,280 L340,170 L340,330" 
+        fill="none" 
+        stroke="url(#goldGrad)" 
+        stroke-width="18" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        filter="drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.6))"/>
+        
+  <!-- Crown / Accent above M -->
+  <path d="M225,140 L250,120 L275,140 L260,147 L250,140 L240,147 Z" fill="url(#goldGrad)"/>
+  <circle cx="250" cy="110" r="3" fill="url(#goldGrad)"/>
+  <circle cx="225" cy="130" r="2.5" fill="url(#goldGrad)"/>
+  <circle cx="275" cy="130" r="2.5" fill="url(#goldGrad)"/>
+
+  <!-- Brand Typography Inside Logo -->
+  <text x="250" y="380" font-family="'Playfair Display', 'Didot', 'Georgia', serif" font-size="20" fill="url(#goldGrad)" font-weight="700" letter-spacing="12" text-anchor="middle">MONARCH</text>
+  <text x="250" y="405" font-family="'Inter', 'Helvetica', sans-serif" font-size="10" fill="#a0a0a5" font-weight="500" letter-spacing="6" text-anchor="middle">MENSWEAR</text>
+  
+  <!-- Bottom Accent Line -->
+  <line x1="210" y1="425" x2="290" y2="425" stroke="url(#goldGrad)" stroke-width="1" opacity="0.4"/>
+  <circle cx="250" cy="425" r="2" fill="url(#goldGrad)"/>
+</svg>

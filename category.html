@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尊榮商品分類 | MONARCH MENSWEAR</title>
+    <meta name="description" content="瀏覽 Monarch Menswear 頂級男裝與奢華配件目錄。支持休閒服飾、正式西服、純銀首飾、手工皮件、沙龍香水等分類動態切換，提供價格排序與實時模糊搜尋，讓您輕鬆預覽並預訂心儀款式。">
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Category Page Specific Layouts */
+        .page-header {
+            position: relative;
+            padding: 120px 0 60px 0;
+            background: linear-gradient(rgba(10, 10, 11, 0.7), rgba(10, 10, 11, 0.9)), 
+                        linear-gradient(135deg, #1b263b 0%, #0a0a0b 100%);
+            text-align: center;
+            border-bottom: 1px solid var(--color-gold-dim);
+            margin-top: var(--header-height);
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        /* Filter Controls Styling */
+        .filter-section {
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-gold-dim);
+            padding: 24px 0;
+            position: sticky;
+            top: var(--header-height);
+            z-index: 100;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+        }
+
+        .filter-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        /* Sub Category Tabs Filter Nav */
+        .filter-nav {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none; /* Hide scrollbar for Firefox */
+        }
+        
+        .filter-nav::-webkit-scrollbar {
+            display: none; /* Hide scrollbar for Chrome/Safari */
+        }
+
+        .filter-nav-link {
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            padding: 10px 20px;
+            border-radius: var(--border-radius-full);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .filter-nav-link:hover, .filter-nav-link.active {
+            color: var(--color-gold);
+            border-color: var(--color-gold-dim);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Search and Sort Toolbar */
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-grow: 1;
+            justify-content: flex-end;
+            max-width: 500px;
+        }
+
+        @media (max-width: 992px) {
+            .toolbar-right {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-gold-dim);
+            border-radius: var(--border-radius-full);
+            padding: 10px 48px 10px 20px;
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .search-input:focus {
+            border-color: var(--color-gold);
+            box-shadow: var(--shadow-gold-glow);
+        }
+
+        .search-submit-btn {
+            position: absolute;
+            top: 50%;
+            right: 4px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-submit-btn:hover {
+            color: var(--color-gold);
+        }
+
+        .sort-select {
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-gold-dim);
+            border-radius: var(--border-radius-full);
+            color: var(--color-text-primary);
+            padding: 10px 24px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .sort-select:focus {
+            border-color: var(--color-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-img" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.4"/>
+                    <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1 class="logo-text">MONARCH<span>MENSWEAR</span></h1>
+            </a>
+
+            <!-- Nav List Desktop -->
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首頁</a></li>
+                <li><a href="about.html" class="nav-link">公司簡介</a></li>
+                <li><a href="category.html?category=casual" class="nav-link">休閒服飾</a></li>
+                <li><a href="category.html?category=formal" class="nav-link">正式服飾</a></li>
+                <li><a href="category.html?category=jewelry" class="nav-link">精緻飾品</a></li>
+                <li><a href="category.html?category=accessories" class="nav-link">風格配件</a></li>
+                <li><a href="category.html?category=others" class="nav-link">其它精品</a></li>
+                <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
+            </ul>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <a href="category.html" class="action-btn active" title="商品搜尋">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </a>
+                <button class="action-btn" id="cartToggle" title="查看購物車">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="mobile-toggle" title="展開選單">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Drawer Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>購物清單 (<span class="cart-count">0</span>)</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Dynamically populated from LocalStorage in main.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>小計金額</span>
+                <span id="cartSubtotalVal" class="price-val">NT$ 0</span>
+            </div>
+            <button class="btn btn-primary cart-checkout-btn" id="checkoutBtn">前往尊榮預訂</button>
+        </div>
+    </div>
+
+    <!-- Header Banner -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">首頁</a><span>/</span><span class="current">尊榮商品分類</span>
+            </div>
+            <h2 class="page-title text-gold-gradient" id="categoryTitle">所有尊榮服飾</h2>
+            <p style="color: var(--color-text-secondary); max-width: 700px; margin: 0 auto; font-size: 14px; line-height: 1.8;" id="categoryDesc">
+                探索 Monarch 全系列商品，從高級剪裁正裝到舒適切性休閒便服，融合非凡匠心工藝，專為尊貴士紳打造。
+            </p>
+        </div>
+    </section>
+
+    <!-- Sticky Filters Navigation & Utility Toolbar -->
+    <section class="filter-section">
+        <div class="container filter-container">
+            <!-- Category Tabs List -->
+            <ul class="filter-nav">
+                <li><button class="filter-nav-link active" data-category="all">全部商品</button></li>
+                <li><button class="filter-nav-link" data-category="casual">休閒服飾</button></li>
+                <li><button class="filter-nav-link" data-category="formal">正式服飾</button></li>
+                <li><button class="filter-nav-link" data-category="jewelry">精緻飾品</button></li>
+                <li><button class="filter-nav-link" data-category="accessories">風格配件</button></li>
+                <li><button class="filter-nav-link" data-category="others">其它精品</button></li>
+            </ul>
+
+            <!-- Toolbar Search and Sort -->
+            <div class="toolbar-right">
+                <!-- Live Search input -->
+                <div class="search-wrapper">
+                    <input type="text" placeholder="搜尋商品名稱或SKU..." class="search-input" id="categorySearchInput">
+                    <button class="search-submit-btn" id="categorySearchBtn" title="搜尋">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <!-- Price/Default Sorting Selector -->
+                <select class="sort-select" id="sortSelect">
+                    <option value="default">預設排序</option>
+                    <option value="price-low">價格：低到高</option>
+                    <option value="price-high">價格：高到低</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Product Grid Section -->
+    <section class="section-padding" style="min-height: 400px;">
+        <div class="container">
+            <div class="product-grid" id="categoryGrid">
+                <!-- Dynamically populated from category.js based on products.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-about-logo">
+                    <svg style="height: 36px; width: 36px;" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6"/>
+                        <path d="M30,68 L30,32 L47,56 L53,56 L70,32 L70,68" fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 style="font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 3px;">MONARCH</h3>
+                </div>
+                <p class="footer-about-text">Monarch Menswear 致力於為追求極致的現代男士提供尊奢華的服飾配搭。我們堅持每一道工序的嚴謹，融入當代設計語彙，讓優雅成為您的隨身武裝。</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>品味分類</h4>
+                <ul class="footer-links">
+                    <li><a href="category.html?category=casual">休閒服飾系列</a></li>
+                    <li><a href="category.html?category=formal">正式西服系列</a></li>
+                    <li><a href="category.html?category=jewelry">珠寶銀飾系列</a></li>
+                    <li><a href="category.html?category=accessories">手工皮革配件</a></li>
+                    <li><a href="category.html?category=others">沙龍香水精品</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>品味與服務</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">品牌傳奇故事</a></li>
+                    <li><a href="about.html#crafts">極致匠人工藝</a></li>
+                    <li><a href="contact.html">私人高級預約</a></li>
+                    <li><a href="contact.html#stores">旗艦門市據點</a></li>
+                    <li><a href="contact.html">客戶意見回饋</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>訂閱尊榮通訊</h4>
+                <p class="footer-newsletter-text">優先獲得 Monarch 全新限量品發佈通知、私人訂製邀約與士紳穿搭指南。</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="您的電子信箱" class="newsletter-input" required>
+                    <button class="newsletter-btn" onclick="showToast('感謝訂閱！我們已將 Monarch 第一期品味季刊發送至您的信箱。', 'success')"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 MONARCH MENSWEAR. All rights reserved. 網際網路行銷學術專案成果展現。</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Source Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/category.js"></script>
+</body>
+</html>
